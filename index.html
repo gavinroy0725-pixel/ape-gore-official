@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ape Gore | Official Website</title>
+<meta name="description" content="Welcome to the official Ape Gore community website.">
+<style>
+:root{
+  --bg:#090d0b;
+  --panel:#111914;
+  --accent:#b7e36b;
+  --accent2:#d5f39a;
+  --muted:#9ba797;
+  --border:#283529;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#f1f5ed;
+  font-family:Arial,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#090d0beF;
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  max-width:1100px;
+  margin:auto;
+  padding:16px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.mark{
+  width:36px;height:36px;
+  border:1px solid #78954b;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:var(--accent);
+  background:#b7e36b12;
+  font-size:19px;
+}
+.navlinks{
+  display:flex;
+  flex-wrap:wrap;
+  gap:17px;
+  font-size:12px;
+  color:var(--muted);
+}
+.navlinks a:hover{color:var(--accent)}
+main{max-width:1100px;margin:auto;padding:35px 22px 70px}
+.hero{
+  min-height:480px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:55px 15px;
+  background:
+    radial-gradient(ellipse at center,#b7e36b15,transparent 65%);
+}
+.hero-mark{
+  width:90px;height:90px;
+  border:2px solid #78954b;
+  border-radius:25px;
+  display:grid;
+  place-items:center;
+  color:var(--accent);
+  font-size:48px;
+  font-weight:800;
+  box-shadow:0 0 35px #b7e36b18;
+  margin-bottom:25px;
+}
+.hero h1{
+  font-size:clamp(34px,7vw,65px);
+  margin:0;
+  letter-spacing:3px;
+}
+.hero h1 span{color:var(--accent)}
+.hero p{
+  color:var(--muted);
+  max-width:540px;
+  line-height:1.7;
+}
+.button{
+  display:inline-block;
+  border:1px solid #78954b;
+  background:#b7e36b12;
+  color:var(--accent2);
+  padding:13px 20px;
+  border-radius:11px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.25s;
+}
+.button:hover{
+  transform:translateY(-3px);
+  background:#b7e36b25;
+  box-shadow:0 8px 25px #b7e36b18;
+}
+.primary{
+  background:var(--accent);
+  color:#10150c;
+}
+section{padding:55px 0;scroll-margin-top:85px}
+.section-heading{margin-bottom:23px}
+.section-heading h2{font-size:27px;margin:0 0 9px}
+.section-heading p{color:var(--muted);font-size:14px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  transition:transform .25s,border-color .25s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:#78954b;
+}
+.card h3{margin:0 0 10px}
+.card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+.card .button{margin-top:10px}
+.tos-box{
+  background:#0e1510;
+  border:1px solid #78954b;
+  border-radius:16px;
+  padding:24px;
+  line-height:1.7;
+}
+.tos-box h3{color:var(--accent);font-size:15px}
+.tos-box p{color:#c4cec0;font-size:13px}
+.socials{display:flex;flex-wrap:wrap;gap:12px}
+footer{
+  border-top:1px solid var(--border);
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:none;
+  place-items:center;
+  padding:20px;
+  background:#000b;
+  backdrop-filter:blur(8px);
+}
+.modal.show{display:grid}
+.modal-box{
+  width:min(400px,100%);
+  background:var(--panel);
+  border:1px solid #78954b;
+  border-radius:17px;
+  padding:28px;
+  text-align:center;
+  animation:pop .3s ease;
+}
+.modal-box h3{color:var(--accent)}
+.modal-box p{color:var(--muted);font-size:14px;line-height:1.6}
+@keyframes pop{
+  from{opacity:0;transform:scale(.88)}
+  to{opacity:1;transform:scale(1)}
+}
+.reveal{
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.loading-screen{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:grid;
+  place-items:center;
+  background:#090d0b;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+.loading-screen.finished{opacity:0;visibility:hidden}
+.loading-content{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+}
+.loading-mark{
+  position:relative;
+  width:82px;height:82px;
+  border:2px solid #78954b;
+  border-radius:22px;
+  display:grid;
+  place-items:center;
+  color:var(--accent);
+  font-size:46px;
+  font-weight:800;
+  animation:logoFinish .8s ease-in-out 3.6s both;
+}
+.loading-mark:before{
+  content:"";
+  position:absolute;
+  inset:-9px;
+  border-radius:29px;
+  border:3px solid transparent;
+  border-top-color:var(--accent);
+  border-right-color:var(--accent2);
+  animation:ringSpin 3.6s ease-in-out forwards;
+}
+.loading-title{
+  color:var(--accent);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:4px;
+}
+.loading-track{
+  width:210px;height:5px;
+  background:#263128;
+  border-radius:20px;
+  overflow:hidden;
+}
+.loading-progress{
+  width:0;height:100%;
+  background:var(--accent);
+  box-shadow:0 0 12px var(--accent);
+  animation:loadFill 3.6s ease forwards;
+}
+.loading-small{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+}
+@keyframes ringSpin{to{transform:rotate(720deg)}}
+@keyframes loadFill{to{width:100%}}
+@keyframes logoFinish{
+  0%{transform:scale(1);filter:brightness(1)}
+  45%{transform:scale(1.28);filter:brightness(2.5) drop-shadow(0 0 20px #b7e36b)}
+  100%{transform:scale(1);filter:brightness(1.4) drop-shadow(0 0 10px #b7e36b)}
+}
+@media(max-width:600px){
+  .nav{align-items:flex-start;flex-direction:column}
+  .navlinks{gap:13px}
+  .hero{min-height:400px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-content">
+    <div class="loading-mark">A</div>
+    <div class="loading-title">APE GORE</div>
+    <div class="loading-track"><div class="loading-progress"></div></div>
+    <div class="loading-small">LOADING OFFICIAL WEBSITE...</div>
+  </div>
+</div>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="mark">A</div>
+      <span>APE GORE</span>
+    </div>
+    <nav class="navlinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#merch">Merchandise</a>
+      <a href="#applications">Applications</a>
+      <a href="#tos">TOS</a>
+      <a href="#socials">Socials</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero reveal" id="home">
+    <div class="hero-mark">A</div>
+    <h1>WELCOME TO <span>APE GORE</span></h1>
+    <p>
+      Welcome to the official Ape Gore community.
+      Explore our project, learn about us, and find your place in the community.
+    </p>
+    <a class="button primary" href="#about">EXPLORE APE GORE</a>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="section-heading">
+      <h2>About Ape Gore</h2>
+      <p>Get to know our community and what we're building.</p>
+    </div>
+    <div class="card">
+      <h3>Who We Are</h3>
+      <p>
+        Ape Gore is a community-driven VR project focused on creating
+        an enjoyable experience and building a respectful community.
+        Our goal is to provide a place where players and staff can
+        work together and have fun.
+      </p>
+    </div>
+  </section>
+
+  <section id="merch" class="reveal">
+    <div class="section-heading">
+      <h2>Merchandise</h2>
+      <p>Official Ape Gore merchandise.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Official Merchandise</h3>
+        <p>Our merchandise collection is currently unavailable.</p>
+        <button class="button" onclick="unavailable()">View merchandise</button>
+      </div>
+      <div class="card">
+        <h3>Special Items</h3>
+        <p>More items may be introduced in the future.</p>
+        <button class="button" onclick="unavailable()">View items</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="applications" class="reveal">
+    <div class="section-heading">
+      <h2>Applications & Forms</h2>
+      <p>Interested in joining the team or community?</p>
+    </div>
+    <div class="card">
+      <h3>Ape Gore Applications</h3>
+      <p>Visit our application portal to see available applications and submit your responses.</p>
+      <a class="button primary" href="https://ape-gore-applications.pages.dev/" target="_blank" rel="noopener">
+        OPEN APPLICATIONS
+      </a>
+    </div>
+  </section>
+
+  <section id="tos" class="reveal">
+    <div class="section-heading">
+      <h2>Terms of Service</h2>
+      <p>Please read our community guidelines before participating.</p>
+    </div>
+    <div class="tos-box">
+      <h3>1. Safety and Responsibility</h3>
+      <p>Members are expected to participate responsibly. Ape Gore cannot guarantee that every interaction will be free from risk.</p>
+
+      <h3>2. Staff Conduct</h3>
+      <p>Staff members are expected to act professionally, respectfully, and responsibly. Harassment, abuse, intimidation, and disruptive behavior are not acceptable.</p>
+
+      <h3>3. Harassment and Abuse</h3>
+      <p>Harassment, sexual harassment, inappropriate conduct, and abuse toward community members or staff are prohibited.</p>
+
+      <h3>4. Inappropriate Content</h3>
+      <p>NSFW content, explicit images, videos, GIFs, and other inappropriate material are prohibited. Reports may be investigated and appropriate action may be taken.</p>
+
+      <h3>5. Reports and Investigations</h3>
+      <p>Reports will be reviewed by appropriate staff members. Repeated violations may result in warnings, restrictions, or removal from the community.</p>
+
+      <h3>6. Discord Requirements</h3>
+      <p>All members must follow Discord's Terms of Service and Community Guidelines.</p>
+
+      <h3>7. Game Conduct</h3>
+      <p>Members are expected to follow the game's rules and instructions. Misconduct may be reported to Ape Gore staff.</p>
+
+      <h3>8. Fair Share and Care (FSAC)</h3>
+      <p>Everyone deserves to be treated fairly, respectfully, and without harassment.</p>
+
+      <h3>9. Platform Responsibility</h3>
+      <p>Ape Gore is an independent community and does not represent or control Meta or Discord. Their own policies and terms continue to apply.</p>
+
+      <h3>10. Agreement</h3>
+      <p>By participating in the Ape Gore community, members are expected to follow these guidelines and help maintain a safe and welcoming environment.</p>
+    </div>
+  </section>
+
+  <section id="socials" class="reveal">
+    <div class="section-heading">
+      <h2>Find Us</h2>
+      <p>Connect with the official Ape Gore community.</p>
+    </div>
+    <div class="socials">
+      <a class="button primary" href="https://discord.gg/dBrzRnKvQ" target="_blank" rel="noopener">DISCORD</a>
+      <a class="button" href="https://www.tiktok.com/@playapegorevr?_r=1&_t=ZT-9CNSSWQV89N" target="_blank" rel="noopener">TIKTOK</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Ape Gore. All rights reserved.
+</footer>
+
+<div class="modal" id="unavailableModal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <h3>Currently Unavailable</h3>
+    <p>Our merchandise is not available yet. Please check back in the future.</p>
+    <button class="button" onclick="closeModal()">CLOSE</button>
+  </div>
+</div>
+
+<script>
+function unavailable(){
+  document.getElementById('unavailableModal').classList.add('show');
+}
+function closeModal(event){
+  if(!event || event.target.id==='unavailableModal' || event.target.tagName==='BUTTON'){
+    document.getElementById('unavailableModal').classList.remove('show');
+  }
+}
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+async function startWebsite(){
+  await new Promise(resolve=>setTimeout(resolve,4300));
+  document.getElementById('loadingScreen').classList.add('finished');
+}
+startWebsite();
+</script>
+</body>
+</html>
